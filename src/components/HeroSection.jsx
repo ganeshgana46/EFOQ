@@ -201,7 +201,7 @@ const HeroSection = () => {
   return (
     <section
       className="relative w-full"
-      style={{ height: isMobile ? "80vh" : "90vh", minHeight: "400px" }}
+      style={{ height: isMobile ? "85vh" : "90vh", minHeight: "300px" }}
     >
       {/* Background Carousel */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -313,7 +313,7 @@ const HeroSection = () => {
             </Link>
           </div>
           {/* Auto-scrolling Categories */}
-          <div className=" pb-35 lg:pb-20 w-full">
+          <div className=" pb-25 lg:pb-20 w-full">
             <div
               ref={desktopScrollRef}
               className="hidden lg:block overflow-x-hidden whitespace-nowrap hide-scrollbar py-2 w-full"
