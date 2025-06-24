@@ -201,7 +201,7 @@ const HeroSection = () => {
   return (
     <section
       className="relative w-full"
-      style={{ height: isMobile ? "90vh" : "90vh", minHeight: "600px" }}
+      style={{ height: isMobile ? "90vh" : "90vh", minHeight: "400px" }}
     >
       {/* Background Carousel */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -305,15 +305,15 @@ const HeroSection = () => {
         <div className="pb-6 lg:pb-3 w-full">
           {/* Explore Collections Button */}
           <div className="w-full flex justify-center mb-5 lg:mt-5">
-  <Link
-    to="/categories"
-    className="inline-flex items-center justify-center bg-transparent border-2 border-white hover:border-[#D4AF37] text-white hover:text-[#D4AF37] px-6 py-3 sm:px-8 sm:py-3 rounded-full text-base sm:text-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
-  >
-    Explore Collection
-  </Link>
-</div>
+            <Link
+              to="/categories"
+              className="inline-flex items-center justify-center bg-transparent border-2 border-white hover:border-[#D4AF37] text-white hover:text-[#D4AF37] px-6 py-3 sm:px-8 sm:py-3 rounded-full text-base sm:text-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
+            >
+              Explore Collection
+            </Link>
+          </div>
           {/* Auto-scrolling Categories */}
-          <div className=" pb-10 lg:pb-10 w-full">
+          <div className=" pb-25 lg:pb-20 w-full">
             <div
               ref={desktopScrollRef}
               className="hidden lg:block overflow-x-hidden whitespace-nowrap hide-scrollbar py-2 w-full"
