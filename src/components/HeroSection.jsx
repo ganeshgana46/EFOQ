@@ -145,10 +145,7 @@ const HeroSection = () => {
 
   // Handle indicator click
   const handleIndicatorClick = (index) => {
-    // Change background image
     setCurrentBgIndex(index);
-
-    // Scroll categories to corresponding position
     const scrollContainer = isMobile
       ? mobileScrollRef.current
       : desktopScrollRef.current;
@@ -156,12 +153,10 @@ const HeroSection = () => {
       const itemWidth = scrollContainer.scrollWidth / (categories.length * 2);
       const targetPosition = index * (categories.length / 4) * itemWidth;
 
-      // Temporarily pause auto-scroll
       setPaused(true);
       scrollPosition.current = targetPosition;
       scrollContainer.scrollLeft = targetPosition;
 
-      // Reset the background carousel timer
       if (bgIntervalRef.current) {
         clearInterval(bgIntervalRef.current);
       }
@@ -169,7 +164,6 @@ const HeroSection = () => {
         setCurrentBgIndex((prev) => (prev + 1) % backgroundImages.length);
       }, 5000);
 
-      // Resume auto-scroll after a delay
       setTimeout(() => {
         setPaused(false);
       }, 3000);
@@ -201,22 +195,22 @@ const HeroSection = () => {
   return (
     <section
       className="relative w-full"
-      style={{ height: isMobile ? "85vh" : "90vh", minHeight: "300px" }}
+      style={{ height: isMobile ? "70vh" : "90vh", minHeight: "300px" }}
     >
-      {/* Background Carousel */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden">
+      {/* Background Carousel - Using img tags for better control */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden bg-black">
         {(isMobile ? mobileBackgroundImages : backgroundImages).map(
           (image, index) => (
-            <div
+            <img
               key={index}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${
+              src={image}
+              alt=""
+              className={`absolute h-full w-full transition-opacity duration-1000 ${
                 index === currentBgIndex ? "opacity-100" : "opacity-0"
               }`}
               style={{
-                backgroundImage: `url('${image}')`,
-                backgroundPosition: "center center",
-                backgroundSize: "cover",
-                backgroundRepeat: "no-repeat",
+                objectFit: isMobile ? "contain" : "cover",
+                objectPosition: "center center"
               }}
             />
           )
@@ -313,7 +307,7 @@ const HeroSection = () => {
             </Link>
           </div>
           {/* Auto-scrolling Categories */}
-          <div className=" pb-25 lg:pb-20 w-full">
+          <div className="pb-25 lg:pb-20 w-full">
             <div
               ref={desktopScrollRef}
               className="hidden lg:block overflow-x-hidden whitespace-nowrap hide-scrollbar py-2 w-full"
