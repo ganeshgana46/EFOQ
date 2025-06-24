@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@import 'swiper/css/autoplay';
+
+@keyframes infinite-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 25s linear infinite;
+  &:hover { animation-play-state: paused; }
+}
+
+/* Add to your main CSS */
+.border-y {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.sticky {
+  position: sticky;
+  transition: all 0.3s ease;
+}
+
+/* Custom scrollbar for dropdown */
+.dropdown-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdown-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.dropdown-scrollbar::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+
+
+
+/* OR for custom gold: */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #FAF3C0 !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  color: #FFC700 !important; /* Slightly brighter gold */
+}
