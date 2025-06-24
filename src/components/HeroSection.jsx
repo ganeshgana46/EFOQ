@@ -157,7 +157,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative w-full" style={{ height: isMobile ? '90vh' : '100vh', minHeight: '600px' }}>
+    <section className="relative w-full" style={{ height: isMobile ? '70vh' : '90vh', minHeight: '600px' }}>
       {/* Background Carousel */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         {(isMobile ? mobileBackgroundImages : backgroundImages).map((image, index) => (
