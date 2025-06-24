@@ -5,6 +5,7 @@ const HeroSection = () => {
   const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
+  const [windowHeight, setWindowHeight] = useState(window.innerHeight);
   const scrollPosition = useRef(0);
 
   // Background images
@@ -80,16 +81,23 @@ const HeroSection = () => {
   const animationRef = useRef(null);
   const bgIntervalRef = useRef(null);
 
-  // Check for mobile view
+  // Check for mobile view and window height
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 1024);
+      setWindowHeight(window.innerHeight);
     };
 
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  // Calculate mobile height accounting for navbar
+  const calculateMobileHeight = () => {
+    const navbarHeight = 60; // Adjust this based on your actual navbar height
+    return windowHeight - navbarHeight;
+  };
 
   // Background image carousel effect
   useEffect(() => {
@@ -195,22 +203,27 @@ const HeroSection = () => {
   return (
     <section
       className="relative w-full"
-      style={{ height: isMobile ? "70vh" : "90vh", minHeight: "300px" }}
+      style={{
+        height: isMobile ? `${calculateMobileHeight()}px` : "90vh",
+        minHeight: "300px",
+        maxHeight: isMobile ? `${calculateMobileHeight()}px` : "none",
+      }}
     >
       {/* Background Carousel - Using img tags for better control */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden bg-black">
+      <div className="absolute inset-0 w-full h-full overflow-hidden bg-black flex items-center justify-center">
         {(isMobile ? mobileBackgroundImages : backgroundImages).map(
           (image, index) => (
             <img
               key={index}
               src={image}
               alt=""
-              className={`absolute h-full w-full transition-opacity duration-1000 ${
+              className={`absolute max-w-full max-h-full transition-opacity duration-1000 ${
                 index === currentBgIndex ? "opacity-100" : "opacity-0"
               }`}
               style={{
                 objectFit: isMobile ? "contain" : "cover",
-                objectPosition: "center center"
+                width: isMobile ? "auto" : "100%",
+                height: isMobile ? "100%" : "auto",
               }}
             />
           )
@@ -273,18 +286,18 @@ const HeroSection = () => {
       )}
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col h-full px-6 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="relative z-10 flex flex-col h-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Empty space to push content to bottom */}
         <div className="flex-grow"></div>
 
         {/* Indicators at the top */}
-        <div className="pb-5 flex justify-center">
-          <div className="flex space-x-3">
+        <div className="pb-3 sm:pb-5 flex justify-center">
+          <div className="flex space-x-2 sm:space-x-3">
             {[0, 1, 2, 3].map((index) => (
               <button
                 key={`indicator-${index}`}
                 onClick={() => handleIndicatorClick(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
                   index === currentBgIndex
                     ? "bg-white"
                     : "bg-white/50 hover:bg-white/70"
@@ -296,18 +309,19 @@ const HeroSection = () => {
         </div>
 
         {/* Bottom section with button and categories */}
-        <div className="pb-6 lg:pb-3 w-full">
+        <div className="pb-4 lg:pb-3 w-full">
           {/* Explore Collections Button */}
-          <div className="w-full flex justify-center mb-5 lg:mt-5">
+          <div className="w-full flex justify-center mb-4 lg:mt-5">
             <Link
               to="/categories"
-              className="inline-flex items-center justify-center bg-transparent border-2 border-white hover:border-[#D4AF37] text-white hover:text-[#D4AF37] px-6 py-3 sm:px-8 sm:py-3 rounded-full text-base sm:text-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
+              className="inline-flex items-center justify-center bg-transparent border-2 border-white hover:border-[#D4AF37] text-white hover:text-[#D4AF37] px-4 py-2 sm:px-6 sm:py-3 rounded-full text-sm sm:text-base font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
             >
               Explore Collection
             </Link>
           </div>
+
           {/* Auto-scrolling Categories */}
-          <div className="pb-25 lg:pb-20 w-full">
+          <div className="pb-4 lg:pb-20 w-full">
             <div
               ref={desktopScrollRef}
               className="hidden lg:block overflow-x-hidden whitespace-nowrap hide-scrollbar py-2 w-full"
@@ -319,7 +333,7 @@ const HeroSection = () => {
                   <Link
                     key={`desktop-${item.id}-${index}`}
                     to={item.path}
-                    className="inline-flex items-center bg-black/40 text-white px-6 py-3 rounded-full border border-white/30 hover:bg-black/60 transition-colors duration-200 text-base sm:text-lg backdrop-blur-sm"
+                    className="inline-flex items-center bg-black/40 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-full border border-white/30 hover:bg-black/60 transition-colors duration-200 text-sm sm:text-base backdrop-blur-sm"
                   >
                     <span>{item.text}</span>
                   </Link>
@@ -336,12 +350,12 @@ const HeroSection = () => {
               onTouchStart={() => setPaused(true)}
               onTouchEnd={() => setTimeout(() => setPaused(false), 1000)}
             >
-              <div className="inline-flex gap-3 w-max">
+              <div className="inline-flex gap-2 w-max">
                 {[...categories, ...categories].map((item, index) => (
                   <Link
                     key={`mobile-${item.id}-${index}`}
                     to={item.path}
-                    className="inline-flex items-center bg-black/40 text-white px-4 py-2 rounded-full border border-white/30 hover:bg-black/60 transition-colors duration-200 text-sm backdrop-blur-sm"
+                    className="inline-flex items-center bg-black/40 text-white px-3 py-1.5 rounded-full border border-white/30 hover:bg-black/60 transition-colors duration-200 text-xs sm:text-sm backdrop-blur-sm"
                   >
                     <span>{item.text}</span>
                   </Link>
@@ -350,26 +364,6 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
-
-        {/* Scroll indicator - only on desktop */}
-        {!isMobile && (
-          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
-            <svg
-              className="w-6 h-6 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
-          </div>
-        )}
       </div>
 
       {/* CSS for scrollbar hiding */}
