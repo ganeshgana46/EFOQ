@@ -6,6 +6,8 @@ const HeroSection = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
   const scrollPosition = useRef(0);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
 
   // Background images
   const backgroundImages = [
@@ -79,6 +81,7 @@ const HeroSection = () => {
   const desktopScrollRef = useRef(null);
   const animationRef = useRef(null);
   const bgIntervalRef = useRef(null);
+  const heroSectionRef = useRef(null);
 
   // Check for mobile view
   useEffect(() => {
@@ -143,6 +146,36 @@ const HeroSection = () => {
     };
   }, [paused, isMobile]);
 
+  // Handle touch events for mobile swipe
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+
+    const difference = touchStartX.current - touchEndX.current;
+    
+    // Only consider it a swipe if the difference is significant enough
+    if (Math.abs(difference) > 50) {
+      if (difference > 0) {
+        // Swipe left - next image
+        handleNext();
+      } else {
+        // Swipe right - previous image
+        handlePrev();
+      }
+    }
+
+    // Reset touch positions
+    touchStartX.current = 0;
+    touchEndX.current = 0;
+  };
+
   // Handle indicator click
   const handleIndicatorClick = (index) => {
     setCurrentBgIndex(index);
@@ -197,6 +230,10 @@ const HeroSection = () => {
       <section
         className="relative w-full"
         style={{ height: isMobile ? "70vh" : "90vh", minHeight: "300px" }}
+        ref={heroSectionRef}
+        onTouchStart={isMobile ? handleTouchStart : null}
+        onTouchMove={isMobile ? handleTouchMove : null}
+        onTouchEnd={isMobile ? handleTouchEnd : null}
       >
         {/* Background Carousel - Using img tags for better control */}
         <div className="absolute inset-0 w-full h-full overflow-hidden bg-black">
