@@ -294,7 +294,7 @@ const AboutPage = () => {
               href="/categories"
               className="px-5 py-2.5 sm:px-8 sm:py-3 bg-[#C4A45E] hover:bg-[#B3954E] text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all text-sm sm:text-base"
             >
-              Power Loom Categories
+              Power Loom Colllection
             </a>
             <a
               href="/contact"

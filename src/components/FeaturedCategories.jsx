@@ -25,13 +25,6 @@ const FeaturedCategories = () => {
       badge: "Best Seller",
     },
     {
-      name: "Pure Silk",
-      id: "pure-silk-sarees",
-      description: "Luxurious 100% pure silk",
-      image: "/images/collection-img.jpg",
-      badge: "Trending Always",
-    },
-    {
       name: "Brocade",
       id: "brocade-sarees",
       description: "Rich woven patterns with gold threads",

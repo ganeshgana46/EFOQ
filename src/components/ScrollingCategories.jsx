@@ -6,12 +6,12 @@ const HarmonizedCategories = () => {
     { 
       name: "Kalanjali Sarees", 
       id: "kalanjali-sarees",
-      image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750869116/Kaiyalu2_obsizs.png"
     },
     { 
       name: "Brocade Sarees", 
       id: "brocade-sarees",
-      image: "https://images.unsplash.com/photo-1520004434532-668416a08753?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750867825/brocade1.1_f8ek9m.png"
     },
     { 
       name: "Skirt Sarees", 
@@ -21,7 +21,7 @@ const HarmonizedCategories = () => {
     { 
       name: "Kadiyalu Sarees", 
       id: "kadiyalu-sarees",
-      image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750869116/Kaiyalu2_obsizs.png"
     },
     { 
       name: "Soft Silk Sarees", 
@@ -31,7 +31,7 @@ const HarmonizedCategories = () => {
     { 
       name: "Line Butta Sarees", 
       id: "line-butta-sarees",
-      image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+      image: "https://images.unsplash.com/photo-1594633312681-425c7b7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
     },
     { 
       name: "Half Mix Sarees", 
@@ -46,7 +46,7 @@ const HarmonizedCategories = () => {
     { 
       name: "Plain Butta Sarees", 
       id: "plain-butta-sarees",
-      image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750869041/Butta5_gi5wme.png"
     },
     { 
       name: "Pure Silk Sarees", 
@@ -57,7 +57,7 @@ const HarmonizedCategories = () => {
 
   return (
     <div className="py-12 sm:py-16 bg-white border-y border-[#F5E6C8]/50">
-      {/* Section Header - Matched to other sections */}
+      {/* Section Header */}
       <div className="text-center mb-8 sm:mb-12 px-4">
         <h2 className="text-3xl sm:text-3xl font-bold text-[#3A2E32] font-playfair mb-2">
           <span className="text-[#D4AF37] hidden sm:inline">✧ </span> 
@@ -78,16 +78,17 @@ const HarmonizedCategories = () => {
                 to={`/categories#${category.id}`}
                 state={{ fromHome: true }}
                 key={category.id}
-                className="group relative flex-shrink-0 w-64 h-80 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
+                className="group relative flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
                 <img 
                   src={category.image} 
                   alt={category.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
+                
+                {/* Text with gold color scheme */}
                 <div className="absolute bottom-0 left-0 z-20 p-4 w-full">
-                  <h3 className="text-white text-xl font-medium tracking-wide group-hover:text-[#D4AF37] transition-colors duration-300">
+                  <h3 className="text-[rgb(167,153,127)] group-hover:text-[#D4AF37] text-xl font-medium tracking-wide transition-colors duration-300">
                     {category.name}
                   </h3>
                   <div className="w-0 h-0.5 bg-[#D4AF37] transition-all duration-300 group-hover:w-16 mt-1"></div>
@@ -98,7 +99,7 @@ const HarmonizedCategories = () => {
         </div>
       </div>
 
-      {/* View All Button - Consistent with other CTAs */}
+      {/* View All Button */}
       <div className="text-center mt-10 sm:mt-12 px-4">
         <Link
           to="/categories"

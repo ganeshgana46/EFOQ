@@ -176,7 +176,7 @@ const Navbar = () => {
             className="text-gray-700 hover:text-[#D4AF37] px-3 py-3 rounded-lg hover:bg-[#F9F5F0] transition-colors"
             onClick={() => setIsMenuOpen(false)}
           >
-            Categories
+            Collection
           </Link>
           <Link 
             to="/wholesale-hub" 

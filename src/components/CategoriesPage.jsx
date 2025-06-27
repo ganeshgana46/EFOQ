@@ -38,7 +38,7 @@ const CategoriesPage = () => {
     "Kuttu",
     "Brocade",
     "Soft Silk",
-    "Pure Silk",
+    "Tissue",
     "Line Butta",
     "Half Mix",
     "Full Mix",
@@ -46,18 +46,348 @@ const CategoriesPage = () => {
     "Thiga Butta",
   ];
 
-  // Sample saree data
+  // Sample saree data with full Cloudinary URLs
   const sarees = [
     {
-      id: "kadiyalu-premium-1",
-      name: "Royal Kadiyalu Silk Saree",
-      type: "Kadiyalu",
+      id: "Brocade-1",
+      name: "Brocade saree",
+      type: "Brocade",
       price: 3499,
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "kalanjali_wyxcbz",
-      stock: 5,
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933528/brocade1.1_lqovtd.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-2",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933568/brocade1.8_czqs1i.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-3",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933650/brocade1.3_qggi2h.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-4",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933803/brocade1.2_esw8pj.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-5",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933952/brocade1.4_lezzq9.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-6",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934127/brocade1.5_ipaip8.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-7",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934228/brocade1.6_iwubr9.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-8",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934326/brocade1.7_w8dzay.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-9",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934415/brocade1.9_rte8r5.png"
+      //stock: 5,
+    },
+    {
+      id: "Brocade-10",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934523/brocade1.10_ku0kid.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-1",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934710/Butta7_me4kuh.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-2",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934807/Butta6_l9fs2e.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-3",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934919/Butta5_hu92tv.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-4",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935010/Butta8_k97mvu.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-5",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935075/Butta4_nl7kgl.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-6",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935183/Butta2_sqrmpe.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-7",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935284/Butta3_oiaxv7.png"
+      //stock: 5,
+    },
+    {
+      id: "Butta-8",
+      name: "Butta saree",
+      type: "Butta",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935413/Butta1_gsb71y.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-1",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935579/Kadiyalu1_swsccr.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-2",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935736/Kadiyalu3_uj7xuq.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-3",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935795/Kaiyalu2_jqvzbp.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-4",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751003967/Kadiyalu4_qrlvj5.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-5",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004129/Kadiyalu5_ulkpyv.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-6",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004267/Kadiyalu6_slr3vi.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-7",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004476/Kadiyalu7_ka8npp.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-8",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751005874/Kadiyalu10_mzggiw.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-9",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006289/Kadiyalu8_majnsw.png"
+      //stock: 5,
+    },
+    {
+      id: "Kadiyalu-10",
+      name: "Kadiyalu saree",
+      type: "kadiyalu",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006450/Kadiyalu9_b9zmnd.png"
+      //stock: 5,
+    },
+    {
+      id: "Tissue-1",
+      name: "Tissue saree",
+      type: "Tissue",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Elegant tissue saree with golden zari work",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006605/Tissue2_nx5jxt.png"
+      //stock: 5,
+    },
+    {
+      id: "Tissue-2",
+      name: "Tissue saree",
+      type: "Tissue",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Lightweight tissue saree with floral prints",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006585/Tissue1_jp9cbh.png"
+      //stock: 5,
+    },
+    {
+      id: "Tissue-3",
+      name: "Tissue saree",
+      type: "Tissue",
+      price: 3999,
+      originalPrice: 4999,
+      discount: 20,
+      description: "Traditional tissue saree with temple border",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      stock: 10,
     },
     {
       id: "kadiyalu-2",
@@ -65,7 +395,7 @@ const CategoriesPage = () => {
       type: "Kadiyalu",
       price: 3500,
       description: "Authentic temple border design with pure silk",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 15,
     },
     {
@@ -76,7 +406,7 @@ const CategoriesPage = () => {
       originalPrice: 6000,
       discount: 25,
       description: "Heavy brocade work with golden zari",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 8,
     },
     {
@@ -85,19 +415,17 @@ const CategoriesPage = () => {
       type: "Soft Silk",
       price: 2800,
       description: "Lightweight soft silk with floral prints",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 20,
     },
     {
-      id: "pure-silk-1",
-      name: "Pure Silk Kanjivaram",
-      type: "Pure Silk",
-      price: 4200,
-      originalPrice: 5200,
-      discount: 19,
-      description: "Traditional Kanjivaram with temple border",
-      image: "kalanjali_wyxcbz",
-      stock: 3,
+      id: "soft-silk-1",
+      name: "Soft Silk Floral",
+      type: "Kuttu",
+      price: 2800,
+      description: "Lightweight soft silk with floral prints",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      stock: 20,
     },
     {
       id: "line-butta-1",
@@ -105,7 +433,7 @@ const CategoriesPage = () => {
       type: "Line Butta",
       price: 3200,
       description: "Elegant line butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 12,
     },
     {
@@ -114,7 +442,7 @@ const CategoriesPage = () => {
       type: "Half Mix",
       price: 2500,
       description: "Comfortable half silk half cotton blend",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 18,
     },
     {
@@ -125,7 +453,7 @@ const CategoriesPage = () => {
       originalPrice: 4500,
       discount: 15,
       description: "Contemporary design with mixed fabrics",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 7,
     },
     {
@@ -134,7 +462,7 @@ const CategoriesPage = () => {
       type: "Plain Butta",
       price: 2900,
       description: "Subtle butta design on plain body",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 10,
     },
     {
@@ -143,133 +471,124 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-2",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-3",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-4",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-5",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-6",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-7",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-8",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-9",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-10",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-11",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-12",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-13",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
-      id: "thiga-butta-1",
+      id: "thiga-butta-14",
       name: "Thiga Butta Special",
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
-      stock: 4,
-    },
-    {
-      id: "thiga-butta-1",
-      name: "Thiga Butta Special",
-      type: "Thiga Butta",
-      price: 4100,
-      description: "Traditional thiga butta pattern throughout",
-      image: "kalanjali_wyxcbz",
+      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
   ];
@@ -394,16 +713,25 @@ const CategoriesPage = () => {
     }
   }, [isMobileFiltersOpen]);
 
+  // Prevent body scroll when mobile filters are open
+  useEffect(() => {
+    if (isMobileFiltersOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileFiltersOpen]);
+
   return (
-    <div
-      className={`min-h-screen bg-gray-50 ${
-        isMobileFiltersOpen ? "overflow-hidden" : ""
-      }`}
-    >
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <div className="bg-[#3A2E32] text-white py-16 px-4 text-center">
         <h1 className="text-4xl font-bold mb-4 font-playfair">
-          Explore Our Saree Collection
+          Explore Our <span className="text-amber-300">Sample</span> Saree Collection
         </h1>
         <p className="text-xl text-[#D4AF37] max-w-2xl mx-auto">
           Discover traditional craftsmanship with modern elegance
@@ -714,10 +1042,11 @@ const CategoriesPage = () => {
                       d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
                     />
                   </svg>
+                  Filters
                 </button>
 
                 <h3 className="text-lg font-semibold">
-                  {filteredSarees.length} Sarees Found
+                  {filteredSarees.length} Sarees
                 </h3>
               </div>
 
@@ -789,19 +1118,11 @@ const CategoriesPage = () => {
                       className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow hover:translate-y-[-4px]"
                     >
                       <div className="relative h-64 overflow-hidden">
-                        <AdvancedImage
-                          cldImg={cld
-                            .image(saree.image)
-                            .resize(fill().width(400).height(400))}
-                          plugins={[
-                            lazyload({
-                              rootMargin: "200px 0px",
-                              threshold: 0.1,
-                            }),
-                            placeholder({ mode: "blur" }),
-                          ]}
+                        <img
+                          src={saree.image}
                           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                           alt={saree.name}
+                          loading="lazy"
                         />
                         {saree.stock < 10 && (
                           <div className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
