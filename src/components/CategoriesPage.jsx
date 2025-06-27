@@ -1033,7 +1033,7 @@ const CategoriesPage = () => {
                   </svg>
                 </button>
 
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-md font-semibold">
                   {filteredSarees.length} Sarees
                 </h3>
               </div>
@@ -1047,7 +1047,7 @@ const CategoriesPage = () => {
 
                 <div className="flex items-center">
                   <label htmlFor="itemsPerPage" className="text-sm text-gray-600 mr-2">
-                    Items per page:
+                    Items/Page:
                   </label>
                   <select
                     id="itemsPerPage"
