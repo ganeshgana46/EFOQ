@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AdvancedImage, lazyload, placeholder } from "@cloudinary/react";
 import { Cloudinary } from "@cloudinary/url-gen";
 import { fill } from "@cloudinary/url-gen/actions/resize";
+import { Delivery } from "@cloudinary/url-gen/actions/delivery";
+import { Format } from "@cloudinary/url-gen/qualifiers/format";
+import { Quality } from "@cloudinary/url-gen/qualifiers/quality";
 
 // Initialize Cloudinary
 const cld = new Cloudinary({
@@ -31,6 +33,7 @@ const CategoriesPage = () => {
   const [sliderValue, setSliderValue] = useState(5000);
   const [tempSliderValue, setTempSliderValue] = useState(5000);
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
+  const [loadedImages, setLoadedImages] = useState({});
 
   // Saree types for filters
   const sareeTypes = [
@@ -56,7 +59,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933528/brocade1.1_lqovtd.png"
+      image: "v1750933528/brocade1.1_lqovtd.png"
       //stock: 5,
     },
     {
@@ -67,7 +70,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933568/brocade1.8_czqs1i.png"
+      image: "v1750933568/brocade1.8_czqs1i.png"
       //stock: 5,
     },
     {
@@ -78,7 +81,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933650/brocade1.3_qggi2h.png"
+      image: "v1750933650/brocade1.3_qggi2h.png"
       //stock: 5,
     },
     {
@@ -89,7 +92,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933803/brocade1.2_esw8pj.png"
+      image: "v1750933803/brocade1.2_esw8pj.png"
       //stock: 5,
     },
     {
@@ -100,7 +103,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750933952/brocade1.4_lezzq9.png"
+      image: "v1750933952/brocade1.4_lezzq9.png"
       //stock: 5,
     },
     {
@@ -111,7 +114,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934127/brocade1.5_ipaip8.png"
+      image: "v1750934127/brocade1.5_ipaip8.png"
       //stock: 5,
     },
     {
@@ -122,7 +125,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934228/brocade1.6_iwubr9.png"
+      image: "v1750934228/brocade1.6_iwubr9.png"
       //stock: 5,
     },
     {
@@ -133,7 +136,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934326/brocade1.7_w8dzay.png"
+      image: "v1750934326/brocade1.7_w8dzay.png"
       //stock: 5,
     },
     {
@@ -144,7 +147,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934415/brocade1.9_rte8r5.png"
+      image: "v1750934415/brocade1.9_rte8r5.png"
       //stock: 5,
     },
     {
@@ -155,7 +158,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934523/brocade1.10_ku0kid.png"
+      image: "v1750934523/brocade1.10_ku0kid.png"
       //stock: 5,
     },
     {
@@ -166,7 +169,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934710/Butta7_me4kuh.png"
+      image: "v1750934710/Butta7_me4kuh.png"
       //stock: 5,
     },
     {
@@ -177,7 +180,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934807/Butta6_l9fs2e.png"
+      image: "v1750934807/Butta6_l9fs2e.png"
       //stock: 5,
     },
     {
@@ -188,7 +191,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750934919/Butta5_hu92tv.png"
+      image: "v1750934919/Butta5_hu92tv.png"
       //stock: 5,
     },
     {
@@ -199,7 +202,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935010/Butta8_k97mvu.png"
+      image: "v1750935010/Butta8_k97mvu.png"
       //stock: 5,
     },
     {
@@ -210,7 +213,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935075/Butta4_nl7kgl.png"
+      image: "v1750935075/Butta4_nl7kgl.png"
       //stock: 5,
     },
     {
@@ -221,7 +224,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935183/Butta2_sqrmpe.png"
+      image: "v1750935183/Butta2_sqrmpe.png"
       //stock: 5,
     },
     {
@@ -232,7 +235,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935284/Butta3_oiaxv7.png"
+      image: "v1750935284/Butta3_oiaxv7.png"
       //stock: 5,
     },
     {
@@ -243,7 +246,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935413/Butta1_gsb71y.png"
+      image: "v1750935413/Butta1_gsb71y.png"
       //stock: 5,
     },
     {
@@ -254,7 +257,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935579/Kadiyalu1_swsccr.png"
+      image: "v1750935579/Kadiyalu1_swsccr.png"
       //stock: 5,
     },
     {
@@ -265,7 +268,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935736/Kadiyalu3_uj7xuq.png"
+      image: "v1750935736/Kadiyalu3_uj7xuq.png"
       //stock: 5,
     },
     {
@@ -276,7 +279,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1750935795/Kaiyalu2_jqvzbp.png"
+      image: "v1750935795/Kaiyalu2_jqvzbp.png"
       //stock: 5,
     },
     {
@@ -287,7 +290,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751003967/Kadiyalu4_qrlvj5.png"
+      image: "v1751003967/Kadiyalu4_qrlvj5.png"
       //stock: 5,
     },
     {
@@ -298,7 +301,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004129/Kadiyalu5_ulkpyv.png"
+      image: "v1751004129/Kadiyalu5_ulkpyv.png"
       //stock: 5,
     },
     {
@@ -309,7 +312,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004267/Kadiyalu6_slr3vi.png"
+      image: "v1751004267/Kadiyalu6_slr3vi.png"
       //stock: 5,
     },
     {
@@ -320,7 +323,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751004476/Kadiyalu7_ka8npp.png"
+      image: "v1751004476/Kadiyalu7_ka8npp.png"
       //stock: 5,
     },
     {
@@ -331,7 +334,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751005874/Kadiyalu10_mzggiw.png"
+      image: "v1751005874/Kadiyalu10_mzggiw.png"
       //stock: 5,
     },
     {
@@ -342,7 +345,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006289/Kadiyalu8_majnsw.png"
+      image: "v1751006289/Kadiyalu8_majnsw.png"
       //stock: 5,
     },
     {
@@ -353,7 +356,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006450/Kadiyalu9_b9zmnd.png"
+      image: "v1751006450/Kadiyalu9_b9zmnd.png"
       //stock: 5,
     },
     {
@@ -364,7 +367,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Elegant tissue saree with golden zari work",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006605/Tissue2_nx5jxt.png"
+      image: "v1751006605/Tissue2_nx5jxt.png"
       //stock: 5,
     },
     {
@@ -375,7 +378,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 30,
       description: "Lightweight tissue saree with floral prints",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1751006585/Tissue1_jp9cbh.png"
+      image: "v1751006585/Tissue1_jp9cbh.png"
       //stock: 5,
     },
     {
@@ -386,7 +389,7 @@ const CategoriesPage = () => {
       originalPrice: 4999,
       discount: 20,
       description: "Traditional tissue saree with temple border",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 10,
     },
     {
@@ -395,7 +398,7 @@ const CategoriesPage = () => {
       type: "Kadiyalu",
       price: 3500,
       description: "Authentic temple border design with pure silk",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 15,
     },
     {
@@ -406,7 +409,7 @@ const CategoriesPage = () => {
       originalPrice: 6000,
       discount: 25,
       description: "Heavy brocade work with golden zari",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 8,
     },
     {
@@ -415,7 +418,7 @@ const CategoriesPage = () => {
       type: "Soft Silk",
       price: 2800,
       description: "Lightweight soft silk with floral prints",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 20,
     },
     {
@@ -424,7 +427,7 @@ const CategoriesPage = () => {
       type: "Kuttu",
       price: 2800,
       description: "Lightweight soft silk with floral prints",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 20,
     },
     {
@@ -433,7 +436,7 @@ const CategoriesPage = () => {
       type: "Line Butta",
       price: 3200,
       description: "Elegant line butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 12,
     },
     {
@@ -442,7 +445,7 @@ const CategoriesPage = () => {
       type: "Half Mix",
       price: 2500,
       description: "Comfortable half silk half cotton blend",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 18,
     },
     {
@@ -453,7 +456,7 @@ const CategoriesPage = () => {
       originalPrice: 4500,
       discount: 15,
       description: "Contemporary design with mixed fabrics",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 7,
     },
     {
@@ -462,7 +465,7 @@ const CategoriesPage = () => {
       type: "Plain Butta",
       price: 2900,
       description: "Subtle butta design on plain body",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 10,
     },
     {
@@ -471,7 +474,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -480,7 +483,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -489,7 +492,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -498,7 +501,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -507,7 +510,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -516,7 +519,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -525,7 +528,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -534,7 +537,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -543,7 +546,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -552,7 +555,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -561,7 +564,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -570,7 +573,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -579,7 +582,7 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
     {
@@ -588,23 +591,41 @@ const CategoriesPage = () => {
       type: "Thiga Butta",
       price: 4100,
       description: "Traditional thiga butta pattern throughout",
-      image: "https://res.cloudinary.com/dysw79el3/image/upload/v1710869116/kalanjali_wyxcbz.jpg",
+      image: "v1710869116/kalanjali_wyxcbz.jpg",
       stock: 4,
     },
   ];
 
+  // Generate optimized image URL
+  const getOptimizedImageUrl = (imagePath, width = 500) => {
+    if (!imagePath) return '';
+    return cld.image(imagePath)
+      .delivery(Delivery.quality(Quality.auto()))
+      .delivery(Delivery.format(Format.auto()))
+      .resize(fill().width(width))
+      .toURL();
+  };
+
+  // Generate low-quality placeholder URL
+  const getLQIPUrl = (imagePath) => {
+    if (!imagePath) return '';
+    return cld.image(imagePath)
+      .delivery(Delivery.quality(Quality.auto(1)))
+      .resize(fill().width(10))
+      .toURL();
+  };
+
+  // Handle image load
+  const handleImageLoad = (id) => {
+    setLoadedImages(prev => ({ ...prev, [id]: true }));
+  };
+
   // Filter sarees based on active filters
   const filteredSarees = sarees.filter((saree) => {
-    const typeMatch =
-      filters.types.length === 0 || filters.types.includes(saree.type);
-    const priceMatch =
-      saree.price >= filters.priceRange[0] &&
-      saree.price <= filters.priceRange[1];
-    const searchMatch =
-      saree.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) ||
-      saree.description
-        .toLowerCase()
-        .includes(filters.searchQuery.toLowerCase());
+    const typeMatch = filters.types.length === 0 || filters.types.includes(saree.type);
+    const priceMatch = saree.price >= filters.priceRange[0] && saree.price <= filters.priceRange[1];
+    const searchMatch = saree.name.toLowerCase().includes(filters.searchQuery.toLowerCase()) || 
+                       saree.description.toLowerCase().includes(filters.searchQuery.toLowerCase());
     return typeMatch && priceMatch && searchMatch;
   });
 
@@ -615,12 +636,12 @@ const CategoriesPage = () => {
     currentPage * itemsPerPage
   );
 
-  // Handle filter changes
+  // Handle type toggle
   const handleTypeToggle = (type) => {
-    setTempFilters((prev) => ({
+    setTempFilters(prev => ({
       ...prev,
       types: prev.types.includes(type)
-        ? prev.types.filter((t) => t !== type)
+        ? prev.types.filter(t => t !== type)
         : [...prev.types, type],
     }));
   };
@@ -632,10 +653,10 @@ const CategoriesPage = () => {
     setCurrentPage(1);
   };
 
-  // Smooth price range handling
+  // Price range handling
   useEffect(() => {
     const timer = setTimeout(() => {
-      setFilters((prev) => ({
+      setFilters(prev => ({
         ...prev,
         priceRange: [0, sliderValue],
       }));
@@ -652,7 +673,7 @@ const CategoriesPage = () => {
   };
 
   const handleSearch = (e) => {
-    setFilters((prev) => ({
+    setFilters(prev => ({
       ...prev,
       searchQuery: e.target.value,
     }));
@@ -675,9 +696,8 @@ const CategoriesPage = () => {
     setItemsPerPage(DEFAULT_ITEMS_PER_PAGE);
   };
 
-  // Apply filters from mobile popup
   const applyFilters = () => {
-    setFilters((prev) => ({
+    setFilters(prev => ({
       ...prev,
       types: tempFilters.types,
       priceRange: [0, tempSliderValue],
@@ -690,14 +710,8 @@ const CategoriesPage = () => {
   // Make filters sticky on scroll
   useEffect(() => {
     const handleScroll = () => {
-      const offset = window.scrollY;
-      if (offset > 200) {
-        setIsSticky(true);
-      } else {
-        setIsSticky(false);
-      }
+      setIsSticky(window.scrollY > 200);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -711,16 +725,11 @@ const CategoriesPage = () => {
       });
       setTempSliderValue(filters.priceRange[1]);
     }
-  }, [isMobileFiltersOpen]);
+  }, [isMobileFiltersOpen, filters.types, filters.priceRange]);
 
   // Prevent body scroll when mobile filters are open
   useEffect(() => {
-    if (isMobileFiltersOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
+    document.body.style.overflow = isMobileFiltersOpen ? 'hidden' : 'unset';
     return () => {
       document.body.style.overflow = 'unset';
     };
@@ -771,11 +780,7 @@ const CategoriesPage = () => {
 
         <div className="flex flex-col lg:flex-row gap-8 relative">
           {/* Filters Sidebar - Desktop */}
-          <div
-            className={`hidden lg:block lg:w-64 flex-shrink-0 ${
-              isSticky ? "lg:sticky lg:top-30 lg:self-start" : ""
-            }`}
-          >
+          <div className={`hidden lg:block lg:w-64 flex-shrink-0 ${isSticky ? "lg:sticky lg:top-30 lg:self-start" : ""}`}>
             <div className="bg-white p-6 rounded-xl shadow-md">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-bold text-lg">Filters</h3>
@@ -792,18 +797,15 @@ const CategoriesPage = () => {
                 <h4 className="font-medium mb-3">Saree Types</h4>
                 <div className="space-y-2 max-h-60 overflow-y-auto">
                   {sareeTypes.map((type) => (
-                    <label
-                      key={type}
-                      className="flex items-center space-x-2 cursor-pointer"
-                    >
+                    <label key={type} className="flex items-center space-x-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={filters.types.includes(type)}
                         onChange={() => {
-                          setFilters((prev) => ({
+                          setFilters(prev => ({
                             ...prev,
                             types: prev.types.includes(type)
-                              ? prev.types.filter((t) => t !== type)
+                              ? prev.types.filter(t => t !== type)
                               : [...prev.types, type],
                           }));
                           setCurrentPage(1);
@@ -900,18 +902,8 @@ const CategoriesPage = () => {
                       onClick={() => setIsMobileFiltersOpen(false)}
                       className="text-gray-500 hover:text-gray-700"
                     >
-                      <svg
-                        className="h-6 w-6"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M6 18L18 6M6 6l12 12"
-                        />
+                      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                       </svg>
                     </button>
                   </div>
@@ -921,10 +913,7 @@ const CategoriesPage = () => {
                       <h4 className="font-medium mb-3">Saree Types</h4>
                       <div className="space-y-2">
                         {sareeTypes.map((type) => (
-                          <label
-                            key={type}
-                            className="flex items-center space-x-2 cursor-pointer"
-                          >
+                          <label key={type} className="flex items-center space-x-2 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={tempFilters.types.includes(type)}
@@ -1058,10 +1047,7 @@ const CategoriesPage = () => {
                 )}
 
                 <div className="flex items-center">
-                  <label
-                    htmlFor="itemsPerPage"
-                    className="text-sm text-gray-600 mr-2"
-                  >
+                  <label htmlFor="itemsPerPage" className="text-sm text-gray-600 mr-2">
                     Items per page:
                   </label>
                   <select
@@ -1112,108 +1098,111 @@ const CategoriesPage = () => {
             ) : (
               <>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                  {paginatedSarees.map((saree) => (
-                    <div
-                      key={`${saree.id}-${Math.random()}`}
-                      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow hover:translate-y-[-4px]"
-                    >
-                      <div className="relative h-64 overflow-hidden">
-                        <img
-                          src={saree.image}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                          alt={saree.name}
-                          loading="lazy"
-                        />
-                        {saree.stock < 10 && (
-                          <div className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
-                            Hurry! Only {saree.stock} left
-                          </div>
-                        )}
-                      </div>
+                  {paginatedSarees.map((saree) => {
+                    const optimizedUrl = getOptimizedImageUrl(saree.image, 500);
+                    const placeholderUrl = getLQIPUrl(saree.image);
+                    const isLoaded = loadedImages[saree.id];
 
-                      <div className="p-4">
-                        <h3 className="font-bold text-md text-gray-800 mb-1 line-clamp-1">
-                          {saree.name}
-                        </h3>
-                        <p className="text-xs text-gray-500 mb-2 line-clamp-2">
-                          {saree.description}
-                        </p>
-                        <div className="mb-2">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-lg text-[#D4AF37]">
-                              ₹{saree.price.toLocaleString()}
+                    return (
+                      <div
+                        key={`${saree.id}-${Math.random()}`}
+                        className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow hover:translate-y-[-4px]"
+                      >
+                        <div className="relative h-64 overflow-hidden">
+                          <img
+                            src={isLoaded ? optimizedUrl : placeholderUrl}
+                            onLoad={() => handleImageLoad(saree.id)}
+                            className={`w-full h-full object-cover transition-transform duration-300 hover:scale-105 ${
+                              !isLoaded ? 'blur-sm' : 'blur-none'
+                            }`}
+                            alt={saree.name}
+                            loading="lazy"
+                            style={{
+                              transition: 'filter 0.5s ease-out'
+                            }}
+                          />
+                          {saree.stock < 10 && (
+                            <div className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
+                              Hurry! Only {saree.stock} left
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="p-4">
+                          <h3 className="font-bold text-md text-gray-800 mb-1 line-clamp-1">
+                            {saree.name}
+                          </h3>
+                          <p className="text-xs text-gray-500 mb-2 line-clamp-2">
+                            {saree.description}
+                          </p>
+                          <div className="mb-2">
+                            <div className="flex items-center gap-2">
+                              <span className="font-bold text-lg text-[#D4AF37]">
+                                ₹{saree.price.toLocaleString()}
+                              </span>
+                              {saree.originalPrice && (
+                                <span className="text-xs text-gray-400 line-through">
+                                  ₹{saree.originalPrice.toLocaleString()}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex justify-between items-center pt-2 border-t border-gray-100">
+                            <span className="text-xs bg-gray-100 px-2 py-1 rounded">
+                              {saree.type}
                             </span>
-                            {saree.originalPrice && (
-                              <span className="text-xs text-gray-400 line-through">
-                                ₹{saree.originalPrice.toLocaleString()}
+                            {saree.discount && (
+                              <span className="text-xs text-green-600">
+                                {saree.discount}% OFF
                               </span>
                             )}
                           </div>
                         </div>
-                        <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-                          <span className="text-xs bg-gray-100 px-2 py-1 rounded">
-                            {saree.type}
-                          </span>
-                          {saree.discount && (
-                            <span className="text-xs text-green-600">
-                              {saree.discount}% OFF
-                            </span>
-                          )}
-                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {totalPages > 1 && (
                   <div className="mt-8 flex justify-center">
                     <nav className="flex items-center space-x-2">
                       <button
-                        onClick={() =>
-                          setCurrentPage((prev) => Math.max(prev - 1, 1))
-                        }
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                         disabled={currentPage === 1}
                         className="px-3 py-1 rounded border disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         Previous
                       </button>
 
-                      {Array.from(
-                        { length: Math.min(5, totalPages) },
-                        (_, i) => {
-                          let pageNum;
-                          if (totalPages <= 5) {
-                            pageNum = i + 1;
-                          } else if (currentPage <= 3) {
-                            pageNum = i + 1;
-                          } else if (currentPage >= totalPages - 2) {
-                            pageNum = totalPages - 4 + i;
-                          } else {
-                            pageNum = currentPage - 2 + i;
-                          }
-
-                          return (
-                            <button
-                              key={pageNum}
-                              onClick={() => setCurrentPage(pageNum)}
-                              className={`px-3 py-1 rounded ${
-                                currentPage === pageNum
-                                  ? "bg-[#D4AF37] text-white"
-                                  : "border"
-                              }`}
-                            >
-                              {pageNum}
-                            </button>
-                          );
+                      {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                        let pageNum;
+                        if (totalPages <= 5) {
+                          pageNum = i + 1;
+                        } else if (currentPage <= 3) {
+                          pageNum = i + 1;
+                        } else if (currentPage >= totalPages - 2) {
+                          pageNum = totalPages - 4 + i;
+                        } else {
+                          pageNum = currentPage - 2 + i;
                         }
-                      )}
+
+                        return (
+                          <button
+                            key={pageNum}
+                            onClick={() => setCurrentPage(pageNum)}
+                            className={`px-3 py-1 rounded ${
+                              currentPage === pageNum
+                                ? "bg-[#D4AF37] text-white"
+                                : "border"
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        );
+                      })}
 
                       <button
-                        onClick={() =>
-                          setCurrentPage((prev) =>
-                            Math.min(prev + 1, totalPages)
-                          )
-                        }
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                         disabled={currentPage === totalPages}
                         className="px-3 py-1 rounded border disabled:opacity-50 disabled:cursor-not-allowed"
                       >
