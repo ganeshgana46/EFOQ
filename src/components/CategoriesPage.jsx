@@ -162,6 +162,28 @@ const CategoriesPage = () => {
       //stock: 5,
     },
     {
+      id: "Brocade-11",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "v1751039395/brocade1.11_qt8z9v.png",
+      //stock: 5,
+    },
+    {
+      id: "Brocade-12",
+      name: "Brocade saree",
+      type: "Brocade",
+      price: 3499,
+      originalPrice: 4999,
+      discount: 30,
+      description: "Authentic temple border design with pure silk",
+      image: "v1751039423/brocade1.12_arjmlw.png",
+      //stock: 5,
+    },
+    {
       id: "Butta-1",
       name: "Butta saree",
       type: "Butta",
@@ -644,6 +666,14 @@ const CategoriesPage = () => {
     currentPage * itemsPerPage
   );
 
+  // Scroll to top of page when page changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [currentPage]);
+
   // Handle type toggle
   const handleTypeToggle = (type) => {
     setTempFilters((prev) => ({
@@ -758,7 +788,6 @@ const CategoriesPage = () => {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
         <div className="flex flex-col lg:flex-row gap-8 relative">
           {/* Filters Sidebar - Desktop */}
           <div

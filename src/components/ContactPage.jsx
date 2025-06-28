@@ -78,28 +78,29 @@ const ContactPage = () => {
 
   const faqs = [
     {
-      question: "What are your business hours?",
-      answer: "We're available Monday to Saturday from 9 AM to 9 PM IST.",
+      question: "What is EFOQ?",
+      answer:
+        "EFOQ is a sourcing company offering premium computer powerloom sarees from renowned weaving regions like Muddireddy Palli, Chintamani, and Dharmavaram. We specialize in wholesale and wedding sarees.",
     },
     {
-      question: "How long does shipping take?",
+      question: "How does EFOQ ensure quality and variety in its sarees?",
       answer:
-        "Standard shipping takes 3-5 business days within India. International shipping may take 7-14 business days depending on the destination.",
+        "Under the EFOQ umbrella, we operate with 17 in-house manufacturing units and have strong connections with 20+ other trusted manufacturers. This extensive network allows us to ensure consistent quality, offer a wide variety of designs, and provide timely delivery to our customers.",
     },
     {
-      question: "What is your return policy?",
+      question: "How long does delivery take?",
       answer:
-        "We accept returns within 7 days of delivery for unused items with original tags. Custom orders are non-returnable.",
+        "Standard shipping takes 2–3 business days across South India. Delivery times may vary based on location and order volume.",
     },
     {
       question: "Do you offer wholesale pricing?",
       answer:
-        "Yes, we offer special wholesale pricing for bulk orders. Please fill out the wholesale inquiry form or contact us directly for more information.",
+        "Yes, we offer attractive wholesale discounts based on quantity:\n\n• 50+ sarees: 10% discount\n• 80+ sarees: 20% discount\n• 100+ sarees: 30% discount\n\nAll discounts are applied on the wholesale price. For bulk orders, please contact us directly.",
     },
     {
-      question: "Can I customize sarees?",
+      question: "Are your sarees washable?",
       answer:
-        "Absolutely! We specialize in custom saree designs. Please select 'Custom Order' in the inquiry type and describe your requirements in detail.",
+        "No, these sarees should not be washed. We recommend dry cleaning only to maintain fabric quality and color.",
     },
   ];
 
@@ -492,7 +493,9 @@ const ContactPage = () => {
                   </svg>
                 </button>
                 {activeFaq === index && (
-                  <div className="mt-2 text-[#5A4A3A]">{faq.answer}</div>
+                  <div className="mt-2 text-[#5A4A3A] whitespace-pre-line">
+                    {faq.answer}
+                  </div>
                 )}
               </div>
             ))}
@@ -503,7 +506,7 @@ const ContactPage = () => {
               Still have questions? We're happy to help!
             </p>
             <a
-              href="https://wa.me/919876543210" // Replace with your WhatsApp number
+              href="https://wa.me/919876543210"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all"

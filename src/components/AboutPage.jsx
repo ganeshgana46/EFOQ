@@ -48,9 +48,9 @@ const AboutPage = () => {
               },
               {
                 icon: "🧵",
-                text: "20+ Trusted Manufacturers under our organization",
+                text: "17 Trusted Manufacturers under our organization",
               },
-              { icon: "🤝", text: "30+ Strong Manufacturer Connections" },
+              { icon: "🤝", text: "20+ Strong Manufacturer Connections" },
               {
                 icon: "🎨",
                 text: "Design Expertise - perfect blend of tradition and trend",
