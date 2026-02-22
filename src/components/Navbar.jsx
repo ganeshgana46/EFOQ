@@ -3,8 +3,33 @@ import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
+
+  // Fetch user info from backend
+  useEffect(() => {
+    fetch('http://localhost:5000/api/user', {
+      credentials: 'include',
+    })
+      .then(res => {
+        if (res.ok) return res.json();
+        throw new Error('Not logged in');
+      })
+      .then(data => setUser(data))
+      .catch(() => setUser(null));
+  }, []);
+
+  // Logout handler
+  const handleLogout = () => {
+    fetch('http://localhost:5000/logout', {
+      credentials: 'include',
+    })
+      .then(() => {
+        setUser(null);
+        window.location.href = '/';
+      });
+  };
 
   // Disable body scroll when menu is open
   useEffect(() => {
@@ -92,6 +117,22 @@ const Navbar = () => {
             <Link to="/categories" className="text-gray-700 hover:text-[#D4AF37] transition-colors duration-300">Collection</Link>
             <Link to="/wholesale-hub" className="text-gray-700 hover:text-[#D4AF37] transition-colors duration-300">Wholesale Hub</Link>
             <Link to="/contact" className="text-gray-700 hover:text-[#D4AF37] transition-colors duration-300">Contact Us</Link>
+            {/* Login Button Desktop */}
+            {user ? (
+              <div className="flex items-center space-x-2 ml-4">
+                <span className="text-gray-700 text-sm">{user.email}</span>
+                <button className="login-btn" onClick={handleLogout}>Logout</button>
+              </div>
+            ) : (
+              <button
+                className="login-btn ml-4"
+                onClick={() => {
+                  window.location.href = 'http://localhost:5000/login/google';
+                }}
+              >
+                Login with Google
+              </button>
+            )}
           </div>
 
           {/* WhatsApp Button */}
@@ -192,6 +233,23 @@ const Navbar = () => {
           >
             Contact Us
           </Link>
+          {/* Login Button Mobile */}
+          {user ? (
+            <div className="flex flex-col items-start my-2">
+              <span className="text-gray-700 text-sm mb-1">{user.email}</span>
+              <button className="login-btn" onClick={() => { handleLogout(); setIsMenuOpen(false); }}>Logout</button>
+            </div>
+          ) : (
+            <button
+              className="login-btn my-2"
+              onClick={() => {
+                window.location.href = 'http://localhost:5000/login/google';
+                setIsMenuOpen(false);
+              }}
+            >
+              Login with Google
+            </button>
+          )}
           <a 
             href="https://wa.me/YOUR_PHONE_NUMBER" // Replace with your WhatsApp number
             target="_blank"
@@ -218,6 +276,9 @@ const Navbar = () => {
           onClick={() => setIsMenuOpen(false)}
         />
       )}
+
+      {/* Login Modal */}
+      {/* No modal needed for Google login, so modal code removed */}
     </nav>
   );
 };
