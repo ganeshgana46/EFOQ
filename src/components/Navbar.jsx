@@ -1,5 +1,7 @@
-import React, { useState, useRef, useEffect } from "react";
+import { onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "firebase/auth";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { googleProvider, auth } from "../firebase/auth";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -7,28 +9,29 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
 
-  // Fetch user info from backend
   useEffect(() => {
-    fetch('http://localhost:5000/api/user', {
-      credentials: 'include',
-    })
-      .then(res => {
-        if (res.ok) return res.json();
-        throw new Error('Not logged in');
-      })
-      .then(data => setUser(data))
-      .catch(() => setUser(null));
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return unsubscribe;
   }, []);
 
   // Logout handler
-  const handleLogout = () => {
-    fetch('http://localhost:5000/logout', {
-      credentials: 'include',
-    })
-      .then(() => {
-        setUser(null);
-        window.location.href = '/';
-      });
+  const handleLogout = async() => {
+    await signOut(auth)
+    setUser(null)
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      await setPersistence(auth, browserLocalPersistence);
+      const result = await signInWithPopup(auth, googleProvider);
+      setUser(result.user)
+    } catch (error) {
+      console.error(error);
+      alert(error.message);
+    }
   };
 
   // Disable body scroll when menu is open
@@ -126,9 +129,7 @@ const Navbar = () => {
             ) : (
               <button
                 className="login-btn ml-4"
-                onClick={() => {
-                  window.location.href = 'http://localhost:5000/login/google';
-                }}
+                onClick={handleGoogleLogin}
               >
                 Login with Google
               </button>
@@ -242,10 +243,7 @@ const Navbar = () => {
           ) : (
             <button
               className="login-btn my-2"
-              onClick={() => {
-                window.location.href = 'http://localhost:5000/login/google';
-                setIsMenuOpen(false);
-              }}
+              onClick={handleGoogleLogin}
             >
               Login with Google
             </button>
